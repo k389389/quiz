@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172554">
+<title>M-1グランプリ懐かしクイズ‼️</title>
+<style>
+:root{color-scheme:light;--navy:#172554;--blue:#2563eb;--pale:#eff6ff;--ink:#172033;--muted:#64748b;--line:#dbe3ef}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#eff6ff,#f8fafc 55%,#fff7ed);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;color:var(--ink);min-height:100vh}
+.wrap{width:min(100% - 28px,680px);margin:0 auto;padding:28px 0 48px}
+header{text-align:center;margin:8px 0 22px}
+.kicker{font-size:12px;letter-spacing:.14em;color:#1d4ed8;font-weight:800}
+h1{font-size:clamp(25px,6vw,36px);line-height:1.25;color:var(--navy);margin:8px 0}
+.subtitle{color:var(--muted);font-size:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,28px);box-shadow:0 12px 35px #17255412}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:13px;font-weight:700}
+.track{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:12px 0 22px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#0ea5e9);transition:width .25s}
+.q{font-size:19px;line-height:1.65;font-weight:800;margin:0 0 20px}
+.choices{display:grid;gap:11px}
+.choice{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:15px;text-align:left;font:inherit;font-size:16px;line-height:1.45;color:var(--ink);cursor:pointer;display:flex;gap:12px;align-items:flex-start;transition:.15s}
+.choice:active{transform:scale(.99)}
+.choice .letter{flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:var(--pale);color:#1d4ed8;display:grid;place-items:center;font-weight:800}
+.choice:disabled{cursor:default;opacity:1}
+.choice.correct{border-color:#16a34a;background:#f0fdf4}
+.choice.correct .letter{background:#16a34a;color:#fff}
+.choice.wrong{border-color:#ef4444;background:#fef2f2}
+.choice.wrong .letter{background:#ef4444;color:#fff}
+.feedback{display:none;margin-top:18px;padding:15px;border-radius:14px;line-height:1.6}
+.feedback.show{display:block}
+.feedback.good{background:#f0fdf4;border:1px solid #bbf7d0}
+.feedback.bad{background:#fff7ed;border:1px solid #fed7aa}
+.feedback strong{display:block;font-size:17px;margin-bottom:4px}
+.actions{display:flex;justify-content:flex-end;margin-top:20px}
+button.primary{border:0;border-radius:999px;background:var(--navy);color:#fff;padding:13px 24px;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+button.primary:disabled{opacity:.4;cursor:not-allowed}
+.intro{text-align:center}
+.intro p{line-height:1.8;color:#475569}
+.rules{background:#f8fafc;border-radius:14px;padding:14px 18px;text-align:left;font-size:14px;line-height:1.8;margin:18px 0}
+.result{text-align:center}
+.score{font-size:58px;font-weight:900;color:var(--blue);line-height:1.2;margin:18px 0 4px}
+.result-message{font-size:18px;font-weight:800;color:var(--navy)}
+.review{text-align:left;margin-top:24px;border-top:1px solid var(--line);padding-top:18px}
+.review-item{padding:13px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.65}
+.review-item b{display:block;margin-bottom:4px}
+.review-item .ok{color:#15803d;font-weight:800}
+.review-item .ng{color:#dc2626;font-weight:800}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+@media(max-width:420px){.q{font-size:17px}.choice{font-size:15px;padding:13px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+  <div class="kicker">M-1 GRAND PRIX QUIZ</div>
+  <h1>M-1グランプリ<br>懐かしクイズ‼️</h1>
+  <div class="subtitle">あなたは何問正解できる？ 全10問に挑戦！</div>
+</header>
+<section class="panel" id="start">
+  <div class="intro">
+    <p>歴代M-1グランプリにまつわる懐かしクイズです。<br>全10問、1問ずつ出題されます。</p>
+    <div class="rules">
+      ・各問題、正しいと思う選択肢を1つ選んでください。<br>
+      ・回答すると正解が表示されます。<br>
+      ・最後に合計点と正解数が表示されます。<br>
+      ・何度でも挑戦できます。
+    </div>
+    <button class="primary" id="startBtn">クイズに挑戦する！</button>
+  </div>
+</section>
+<section class="panel" id="quiz" hidden>
+  <div class="topline"><span id="counter">第1問 / 全10問</span><span id="scoreNow">正解 0問</span></div>
+  <div class="track"><div class="fill" id="progress"></div></div>
+  <h2 class="q" id="question"></h2>
+  <div class="choices" id="choices"></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <div class="actions"><button class="primary" id="nextBtn" disabled>次の問題へ</button></div>
+</section>
+<section class="panel result" id="result" hidden>
+  <div class="kicker">YOUR RESULT</div>
+  <h2>クイズ終了！</h2>
+  <div class="score" id="finalScore">0 / 10</div>
+  <div class="result-message" id="resultMessage"></div>
+  <p id="percentage" style="color:#64748b"></p>
+  <div class="review" id="review"></div>
+  <div style="margin-top:24px"><button class="primary" id="retryBtn">もう一度挑戦する</button></div>
+</section>
+<footer>※このクイズはファンによる非公式コンテンツです。</footer>
+</main>
+<script>
+const questions = [
+ {q:"2002年、敗者復活戦から初めて決勝進出を果たしたコンビは？",c:["麒麟","スピードワゴン","ライセンス"],a:1},
+ {q:"M-1の敗者復活戦が開催されたことのない会場は？",c:["明治神宮球場","有明コロシアム","両国国技館"],a:2},
+ {q:"2006年、チュートリアルのキャッチフレーズは？",c:["華麗なる妄想族","暴走するイケメン漫才","覚醒するファンタジスタ"],a:0},
+ {q:"2008年に優勝したNON STYLE・石田さんが、優勝直後に最初に発した言葉は？",c:["生きててよかった","全部井上のおかげです","（太ももを叩きながら）俺の涙腺！"],a:2},
+ {q:"2015年、メイプル超合金の「Wi-Fi」ネタで話題にした願望は？",c:["犬を飼いたい","タイムスリップしたい","高級レストランに行きたい"],a:0},
+ {q:"2017年、上沼恵美子さんから酷評されたマヂカルラブリー・野田クリスタルさんが取った行動は？",c:["土下座","上着を脱いで筋肉を披露","「えみちゃーん！」と叫ぶ"],a:1},
+ {q:"2018年、霜降り明星の「小学校」ネタに登場する「〇代目ひょうきん者」は？",c:["3代目","6代目","7代目"],a:2},
+ {q:"立川志らくさんが最高得点をつけたコンビは？",c:["ジャルジャル","トム・ブラウン","ランジャタイ"],a:0},
+ {q:"M-1の予選が開催されたことのない都道府県は？",c:["神奈川県","兵庫県","香川県"],a:1},
+ {q:"双子のお笑いコンビで、M-1準決勝に進出したことがあるのは？",c:["吉田たち","Dr.ハインリッヒ","ザ・たっち"],a:2}
+];
+let current=0, score=0, answers=[];
+const $=id=>document.getElementById(id);
+function showQuestion(){
+ const item=questions[current];
+ $("counter").textContent=`第${current+1}問 / 全${questions.length}問`;
+ $("scoreNow").textContent=`正解 ${score}問`;
+ $("progress").style.width=`${current/questions.length*100}%`;
+ $("question").textContent=item.q;
+ $("choices").innerHTML="";
+ $("feedback").className="feedback";
+ $("feedback").innerHTML="";
+ item.c.forEach((choice,i)=>{
+  const b=document.createElement("button");
+  b.className="choice";
+  b.innerHTML=`<span class="letter">${"ABC"[i]}</span><span>${choice}</span>`;
+  b.addEventListener("click",()=>selectAnswer(i));
+  $("choices").appendChild(b);
+ });
+ $("nextBtn").disabled=true;
+ $("nextBtn").textContent=current===questions.length-1?"結果を見る":"次の問題へ";
+}
+function selectAnswer(selected){
+ const item=questions[current], correct=selected===item.a;
+ answers[current]=selected;
+ if(correct) score++;
+ [...$("choices").children].forEach((b,i)=>{
+  b.disabled=true;
+  if(i===item.a)b.classList.add("correct");
+  else if(i===selected)b.classList.add("wrong");
+ });
+ const f=$("feedback");
+ f.className=`feedback show ${correct?"good":"bad"}`;
+ f.innerHTML=`<strong>${correct?"正解！ 🎉":"残念！ 正解は "+ "ABC"[item.a] +" です"}</strong>${item.c[item.a]}`;
+ $("scoreNow").textContent=`正解 ${score}問`;
+ $("nextBtn").disabled=false;
+}
+function showResult(){
+ $("quiz").hidden=true;$("result").hidden=false;
+ $("progress").style.width="100%";
+ $("finalScore").textContent=`${score} / ${questions.length}`;
+ $("percentage").textContent=`正解率 ${Math.round(score/questions.length*100)}％`;
+ $("resultMessage").textContent=score===10?"全問正解！ M-1マスターですね！":score>=7?"素晴らしい！ M-1通ですね！":score>=4?"なかなかの好成績！": "もう一度挑戦してみましょう！";
+ $("review").innerHTML="<h3>答え合わせ</h3>"+questions.map((q,i)=>`<div class="review-item"><b>第${i+1}問：${q.q}</b><span class="${answers[i]===q.a?"ok":"ng"}">${answers[i]===q.a?"正解":"不正解"}</span>　正解：${"ABC"[q.a]}「${q.c[q.a]}」</div>`).join("");
+}
+$("startBtn").addEventListener("click",()=>{$("start").hidden=true;$("quiz").hidden=false;current=0;score=0;answers=[];showQuestion();});
+$("nextBtn").addEventListener("click",()=>{if(current<questions.length-1){current++;showQuestion();}else showResult();});
+$("retryBtn").addEventListener("click",()=>{$("result").hidden=true;$("quiz").hidden=false;current=0;score=0;answers=[];showQuestion();});
+</script>
+</body>
+</html>
