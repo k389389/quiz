@@ -2,174 +2,155 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#172554">
-<title>M-1グランプリ クイズ‼️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>順番待ち受付 練習サイト</title>
 <style>
-:root{color-scheme:light;--navy:#172554;--blue:#2563eb;--pale:#eff6ff;--ink:#172033;--muted:#64748b;--line:#dbe3ef}
-*{box-sizing:border-box}
-body{margin:0;background:linear-gradient(145deg,#eff6ff,#f8fafc 55%,#fff7ed);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;color:var(--ink);min-height:100vh}
-.wrap{width:min(100% - 28px,720px);margin:0 auto;padding:26px 0 46px}
-header{text-align:center;margin:8px 0 22px}
-.kicker{font-size:12px;letter-spacing:.14em;color:#1d4ed8;font-weight:800}
-h1{font-size:clamp(25px,6vw,36px);line-height:1.3;color:var(--navy);margin:8px 0}
-.subtitle{color:var(--muted);font-size:15px;line-height:1.7}
-.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(17px,4vw,28px);box-shadow:0 12px 35px #17255412}
-.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:13px;font-weight:700}
-.track{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:12px 0 22px}
-.fill{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#0ea5e9);transition:width .25s}
-.q{font-size:17px;line-height:1.9;font-weight:750;margin:0 0 20px;white-space:pre-line}
-.choices{display:grid;gap:11px}
-.choice{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:14px;text-align:left;font:inherit;font-size:16px;line-height:1.5;color:var(--ink);cursor:pointer;display:flex;gap:12px;align-items:flex-start;transition:.15s}
-.choice:active{transform:scale(.99)}
-.choice .letter{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:var(--pale);color:#1d4ed8;display:grid;place-items:center;font-weight:800}
-.choice:disabled{cursor:default;opacity:1}
-.choice.correct{border-color:#16a34a;background:#f0fdf4}
-.choice.correct .letter{background:#16a34a;color:#fff}
-.choice.wrong{border-color:#ef4444;background:#fef2f2}
-.choice.wrong .letter{background:#ef4444;color:#fff}
-.feedback{display:none;margin-top:18px;padding:15px;border-radius:14px;line-height:1.7}
-.feedback.show{display:block}
-.feedback.good{background:#f0fdf4;border:1px solid #bbf7d0}
-.feedback.bad{background:#fff7ed;border:1px solid #fed7aa}
-.feedback strong{display:block;font-size:17px;margin-bottom:4px}
-.actions{display:flex;justify-content:flex-end;margin-top:20px}
-button.primary{border:0;border-radius:999px;background:var(--navy);color:#fff;padding:13px 24px;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
-button.primary:disabled{opacity:.4;cursor:not-allowed}
-.intro{text-align:center}
-.intro p{line-height:1.9;color:#475569}
-.rules{background:#f8fafc;border-radius:14px;padding:14px 18px;text-align:left;font-size:14px;line-height:1.9;margin:18px 0}
-.result{text-align:center}
-.score{font-size:58px;font-weight:900;color:var(--blue);line-height:1.2;margin:18px 0 4px}
-.result-message{font-size:18px;font-weight:800;color:var(--navy)}
-.review{text-align:left;margin-top:24px;border-top:1px solid var(--line);padding-top:18px}
-.review-item{padding:13px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.75}
-.review-item b{display:block;margin-bottom:4px}
-.review-item .ok{color:#15803d;font-weight:800}
-.review-item .ng{color:#dc2626;font-weight:800}
-footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
-[hidden]{display:none!important}
-@media(max-width:420px){.q{font-size:16px}.choice{font-size:15px;padding:12px}}
+  :root { --blue:#20a9dc; --blue-dark:#078fca; --gray:#777; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:#f3f3f3; color:#555;
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+  }
+  .phone { min-height:100svh; max-width:520px; margin:0 auto; background:#fff; }
+  .topbar {
+    height:48px; padding:0 22px; display:flex; align-items:center;
+    justify-content:space-between; border-top:2px solid #ddd; color:#aaa;
+    font-size:15px; font-weight:600;
+  }
+  .language { color:#59b6d5; font-size:14px; }
+  .landing {
+    min-height:calc(100svh - 48px); display:flex; flex-direction:column;
+    align-items:center; justify-content:center; padding:30px 24px 70px; text-align:center;
+  }
+  .landing h1 { font-size:22px; color:#555; margin:0 0 14px; }
+  .landing p { color:#888; line-height:1.8; font-size:14px; margin:0 0 30px; }
+  button { font:inherit; cursor:pointer; }
+  .primary {
+    width:100%; min-height:76px; border:2px solid #078fc8; border-radius:5px;
+    color:white; background:var(--blue); font-size:23px; font-weight:600;
+    box-shadow:0 2px 0 rgba(0,0,0,.12); padding:16px 10px;
+  }
+  .primary:active { background:var(--blue-dark); }
+  .countdown {
+    min-height:calc(100svh - 48px); display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center; padding:24px;
+  }
+  .countdown .number { font-size:84px; line-height:1.2; font-weight:300; color:#444; }
+  .countdown p { color:#888; font-size:16px; }
+  .waiting { text-align:center; padding:0 20px 30px; }
+  .status { padding-top:78px; color:#999; font-size:16px; font-weight:600; }
+  .count {
+    margin:20px 0 32px; color:#444; font-size:100px; line-height:1;
+    font-weight:300; letter-spacing:-5px;
+  }
+  .count small { font-size:20px; letter-spacing:0; margin-left:5px; font-weight:600; }
+  .explain { margin:0 auto 20px; max-width:410px; color:#777; font-size:16px; line-height:1.65; text-align:left; }
+  .button-frame {
+    border:5px solid #f39a32; border-radius:7px; padding:5px; margin:0 auto;
+    box-shadow:0 1px 2px rgba(0,0,0,.15);
+  }
+  .button-frame .primary { min-height:112px; font-size:25px; }
+  .store { margin-top:26px; background:#f3f3f3; min-height:115px; text-align:left;
+    padding:24px 22px; color:#ccc; font-size:14px; }
+  .note { font-size:12px; color:#aaa; margin-top:18px; }
+  .hidden { display:none !important; }
+  @media (max-width:380px) {
+    .status { padding-top:65px; }
+    .count { font-size:88px; }
+    .explain { font-size:14px; }
+    .button-frame .primary { font-size:22px; }
+  }
 </style>
 </head>
 <body>
-<main class="wrap">
-<header>
-  <div class="kicker">M-1 GRAND PRIX QUIZ</div>
-  <h1>🏆 M-1グランプリ クイズ‼️</h1>
-  <div class="subtitle">M-1にまつわる全10問のクイズです！<br>あなたは何問正解できるかな？😆</div>
-</header>
-<section class="panel" id="start">
-  <div class="intro">
-    <p>全10問に挑戦してみましょう！<br>各問題の文章・選択肢は、いただいた原文のまま掲載しています。</p>
-    <div class="rules">
-      ・各問題、正しいと思う選択肢を1つ選んでください。<br>
-      ・回答すると正解が表示されます。<br>
-      ・最後に合計点と正解数が表示されます。<br>
-      ・何度でも挑戦できます。
+<main class="phone">
+  <header class="topbar">
+    <span>順番待ち受付</span>
+    <span class="language">🌐 Language</span>
+  </header>
+
+  <section id="landing" class="landing">
+    <h1>予約に挑戦する</h1>
+    <p>ボタンをタップして受付ページへ進んでください。</p>
+    <button id="startButton" class="primary">予約に挑戦する</button>
+    <div class="note">※練習用の疑似サイトです。実際の予約・受付は行われません。</div>
+  </section>
+
+  <section id="countdown" class="countdown hidden" aria-live="polite">
+    <p>受付ページに接続しています</p>
+    <div id="seconds" class="number">5</div>
+    <p>このままお待ちください</p>
+  </section>
+
+  <section id="waiting" class="hidden">
+    <div class="waiting">
+      <div class="status">ただ今のお待ち状況</div>
+      <div class="count">2<small>組</small></div>
+      <p class="explain">
+        直接お店に行かなくても、順番待ちの受付ができます。順番が近づくとお呼出メールが届きます。
+      </p>
+      <div class="button-frame">
+        <button id="queueButton" class="primary">順番待ち受付をする</button>
+      </div>
     </div>
-    <button class="primary" id="startBtn">クイズに挑戦する！</button>
-  </div>
-</section>
-<section class="panel" id="quiz" hidden>
-  <div class="topline"><span id="counter">第1問 / 全10問</span><span id="scoreNow">正解 0問</span></div>
-  <div class="track"><div class="fill" id="progress"></div></div>
-  <h2 class="q" id="question"></h2>
-  <div class="choices" id="choices"></div>
-  <div class="feedback" id="feedback" aria-live="polite"></div>
-  <div class="actions"><button class="primary" id="nextBtn" disabled>次の問題へ</button></div>
-</section>
-<section class="panel result" id="result" hidden>
-  <div class="kicker">YOUR RESULT</div>
-  <h2>クイズ終了！</h2>
-  <div class="score" id="finalScore">0 / 10</div>
-  <div class="result-message" id="resultMessage"></div>
-  <p id="percentage" style="color:#64748b"></p>
-  <div class="review" id="review"></div>
-  <div style="margin-top:24px"><button class="primary" id="retryBtn">もう一度挑戦する</button></div>
-</section>
-<footer>※このクイズはファンによる非公式コンテンツです。</footer>
+    <div class="store">店舗名</div>
+    <div class="note" style="text-align:center;padding:0 15px 20px;">
+      ※練習用の疑似サイトです。実際の予約・受付は行われません。
+    </div>
+  </section>
+
+  <section id="next" class="countdown hidden">
+    <p>次の受付画面</p>
+    <p>次の画面の画像をもとに、ここから先を追加します。</p>
+    <button id="backButton" class="primary" style="max-width:300px">受付画面に戻る</button>
+  </section>
 </main>
+
 <script>
-const questions = [
- {q:`【第1問】
-「M-1」に敗者復活戦が初めて導入されたのは、2002年の第2回大会でした。
-では、この年に敗者復活枠を勝ち抜いて決勝戦に進出した最初のコンビは？`,c:["麒麟","スピードワゴン","ライセンス"],a:1},
- {q:`【第2問】
-次の中で「M-1」の敗者復活戦が行われたことがない会場は？`,c:["明治神宮球場","有明コロシアム","両国国技館"],a:2},
- {q:`【第3問】
-「M-1」といえば各コンビのキャッチコピーも名物です。
-2006年に優勝したチュートリアルに、この年ついたキャッチコピーは？`,c:["華麗なる妄想族","暴走するイケメン漫才","覚醒するファンタジスタ"],a:0},
- {q:`【第4問】
-2008年王者のNON STYLE。
-優勝決定直後のステージ上のインタビューで、石田さんが泣きながら最初に発した言葉は？`,c:["生きててよかった","全部井上のおかげです","（太ももを叩きながら）俺の涙腺！"],a:2},
- {q:`【第5問】
-2015年の決勝戦に初登場し、トップバッターで鮮烈な印象を残したメイプル超合金。
-「ここWi-Fi飛んでんな」などのセリフが有名です。
-では、このネタのテーマは何？`,c:["犬を飼いたい","タイムスリップしたい","高級レストランに行きたい"],a:0},
- {q:`【第6問】
-2017年大会で決勝戦10位となってしまったマヂカルラブリー。
-審査員の上沼恵美子さんから「好みじゃない」と言われたあと、野田クリスタルさんがステージ上で取った行動は？`,c:["土下座","上着を脱いで筋肉を披露","「えみちゃーん！」と叫ぶ"],a:1},
- {q:`【第7問】
-2018年に優勝した霜降り明星。
-最終決戦で披露した漫才「小学校」の校長室にいるシーンで、せいやさんのボケに粗品さんが言い放ったフレーズは「〇代目ひょうきん者」？`,c:["3代目","6代目","7代目"],a:2},
- {q:`【第8問】
-個性的なネタや挑戦的なネタをしている漫才師を高評価する傾向で知られる審査員の立川志らくさん。
-歴代で最高得点をつけたコンビは？`,c:["ジャルジャル","トム・ブラウン","ランジャタイ"],a:0},
- {q:`【第9問】
-次の中で、一度も「M-1」の予選が行われていない県は？`,c:["神奈川県","兵庫県","香川県"],a:1},
- {q:`【第10問】
-2024年大会で、ダイタクが史上初の双子コンビとして決勝戦に進出しました。
-では、次の中で「M-1」準決勝まで勝ち進んだことのある双子コンビは？`,c:["吉田たち","Dr.ハインリッヒ","ザ・たっち"],a:2}
-];
-let current=0, score=0, answers=[];
-const $=id=>document.getElementById(id);
-function showQuestion(){
- const item=questions[current];
- $("counter").textContent=`第${current+1}問 / 全${questions.length}問`;
- $("scoreNow").textContent=`正解 ${score}問`;
- $("progress").style.width=`${current/questions.length*100}%`;
- $("question").textContent=item.q;
- $("choices").innerHTML="";
- $("feedback").className="feedback";
- $("feedback").textContent="";
- item.c.forEach((choice,i)=>{
-  const b=document.createElement("button");
-  b.className="choice";
-  const letter=document.createElement("span");letter.className="letter";letter.textContent=["①","②","③"][i];
-  const label=document.createElement("span");label.textContent=choice;
-  b.append(letter,label);
-  b.addEventListener("click",()=>selectAnswer(i));
-  $("choices").appendChild(b);
- });
- $("nextBtn").disabled=true;
- $("nextBtn").textContent=current===questions.length-1?"結果を見る":"次の問題へ";
-}
-function selectAnswer(selected){
- const item=questions[current], correct=selected===item.a;
- answers[current]=selected;
- if(correct) score++;
- [...$("choices").children].forEach((b,i)=>{
-  b.disabled=true;
-  if(i===item.a)b.classList.add("correct");
-  else if(i===selected)b.classList.add("wrong");
- });
- const f=$("feedback");
- f.className=`feedback show ${correct?"good":"bad"}`;
- f.textContent=`${correct?"正解！ 🎉":"残念！ 正解は "+["①","②","③"][item.a]+" です"}　${item.c[item.a]}`;
- $("scoreNow").textContent=`正解 ${score}問`;
- $("nextBtn").disabled=false;
-}
-function showResult(){
- $("quiz").hidden=true;$("result").hidden=false;
- $("finalScore").textContent=`${score} / ${questions.length}`;
- $("percentage").textContent=`正解率 ${Math.round(score/questions.length*100)}％`;
- $("resultMessage").textContent=score===10?"全問正解！ M-1マスターですね！":score>=7?"素晴らしい！ M-1通ですね！":score>=4?"なかなかの好成績！":"もう一度挑戦してみましょう！";
- $("review").innerHTML="<h3>答え合わせ</h3>"+questions.map((q,i)=>`<div class="review-item"><b>第${i+1}問</b><span class="${answers[i]===q.a?"ok":"ng"}">${answers[i]===q.a?"正解":"不正解"}</span>　正解：${["①","②","③"][q.a]}「${q.c[q.a]}」</div>`).join("");
-}
-$("startBtn").addEventListener("click",()=>{$("start").hidden=true;$("quiz").hidden=false;current=0;score=0;answers=[];showQuestion();});
-$("nextBtn").addEventListener("click",()=>{if(current<questions.length-1){current++;showQuestion();}else showResult();});
-$("retryBtn").addEventListener("click",()=>{$("result").hidden=true;$("quiz").hidden=false;current=0;score=0;answers=[];showQuestion();});
+(() => {
+  const landing = document.getElementById('landing');
+  const countdown = document.getElementById('countdown');
+  const waiting = document.getElementById('waiting');
+  const next = document.getElementById('next');
+  const seconds = document.getElementById('seconds');
+  const key = 'airwaitPracticeReady';
+
+  function showWaiting() {
+    landing.classList.add('hidden');
+    countdown.classList.add('hidden');
+    next.classList.add('hidden');
+    waiting.classList.remove('hidden');
+  }
+
+  // 5秒後のリロード後は、受付画面を表示する
+  if (sessionStorage.getItem(key) === '1') {
+    sessionStorage.removeItem(key);
+    showWaiting();
+  }
+
+  document.getElementById('startButton').addEventListener('click', () => {
+    landing.classList.add('hidden');
+    countdown.classList.remove('hidden');
+    let remaining = 5;
+    seconds.textContent = remaining;
+    const timer = setInterval(() => {
+      remaining -= 1;
+      seconds.textContent = remaining;
+      if (remaining <= 0) {
+        clearInterval(timer);
+        sessionStorage.setItem(key, '1');
+        location.reload();
+      }
+    }, 1000);
+  });
+
+  document.getElementById('queueButton').addEventListener('click', () => {
+    waiting.classList.add('hidden');
+    next.classList.remove('hidden');
+  });
+
+  document.getElementById('backButton').addEventListener('click', showWaiting);
+})();
 </script>
 </body>
 </html>
