@@ -2,154 +2,181 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>順番待ち受付 練習サイト</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>順番待ち受付 練習用サイト</title>
 <style>
-  :root { --blue:#20a9dc; --blue-dark:#078fca; --gray:#777; }
+  :root { --blue:#22a9dc; --blue-dark:#168ab6; --line:#d8d8d8; --text:#555; }
   * { box-sizing:border-box; }
-  body {
-    margin:0; background:#f3f3f3; color:#555;
-    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
-  }
-  .phone { min-height:100svh; max-width:520px; margin:0 auto; background:#fff; }
-  .topbar {
-    height:48px; padding:0 22px; display:flex; align-items:center;
-    justify-content:space-between; border-top:2px solid #ddd; color:#aaa;
-    font-size:15px; font-weight:600;
-  }
-  .language { color:#59b6d5; font-size:14px; }
-  .landing {
-    min-height:calc(100svh - 48px); display:flex; flex-direction:column;
-    align-items:center; justify-content:center; padding:30px 24px 70px; text-align:center;
-  }
-  .landing h1 { font-size:22px; color:#555; margin:0 0 14px; }
-  .landing p { color:#888; line-height:1.8; font-size:14px; margin:0 0 30px; }
-  button { font:inherit; cursor:pointer; }
-  .primary {
-    width:100%; min-height:76px; border:2px solid #078fc8; border-radius:5px;
-    color:white; background:var(--blue); font-size:23px; font-weight:600;
-    box-shadow:0 2px 0 rgba(0,0,0,.12); padding:16px 10px;
-  }
-  .primary:active { background:var(--blue-dark); }
-  .countdown {
-    min-height:calc(100svh - 48px); display:flex; flex-direction:column;
-    align-items:center; justify-content:center; text-align:center; padding:24px;
-  }
-  .countdown .number { font-size:84px; line-height:1.2; font-weight:300; color:#444; }
-  .countdown p { color:#888; font-size:16px; }
-  .waiting { text-align:center; padding:0 20px 30px; }
-  .status { padding-top:78px; color:#999; font-size:16px; font-weight:600; }
-  .count {
-    margin:20px 0 32px; color:#444; font-size:100px; line-height:1;
-    font-weight:300; letter-spacing:-5px;
-  }
-  .count small { font-size:20px; letter-spacing:0; margin-left:5px; font-weight:600; }
-  .explain { margin:0 auto 20px; max-width:410px; color:#777; font-size:16px; line-height:1.65; text-align:left; }
-  .button-frame {
-    border:5px solid #f39a32; border-radius:7px; padding:5px; margin:0 auto;
-    box-shadow:0 1px 2px rgba(0,0,0,.15);
-  }
-  .button-frame .primary { min-height:112px; font-size:25px; }
-  .store { margin-top:26px; background:#f3f3f3; min-height:115px; text-align:left;
-    padding:24px 22px; color:#ccc; font-size:14px; }
-  .note { font-size:12px; color:#aaa; margin-top:18px; }
-  .hidden { display:none !important; }
-  @media (max-width:380px) {
-    .status { padding-top:65px; }
-    .count { font-size:88px; }
-    .explain { font-size:14px; }
-    .button-frame .primary { font-size:22px; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"Noto Sans JP",sans-serif; color:var(--text); background:#fff; }
+  button,input { font:inherit; }
+  button { cursor:pointer; }
+  .topbar { height:62px; border-bottom:1px solid #ddd; display:flex; align-items:center; justify-content:flex-end; padding:0 24px; color:#52a9c4; }
+  .screen { display:none; min-height:calc(100vh - 62px); padding:20px 5.3% 28px; }
+  .screen.active { display:flex; flex-direction:column; }
+  .muted-heading { color:#999; font-size:20px; margin:0 0 26px; font-weight:400; }
+  .notice { border:1px solid #d6d6d6; border-radius:6px; padding:25px 18px 28px; line-height:1.45; }
+  .notice h2 { font-size:18px; margin:0 0 14px; padding-bottom:16px; border-bottom:1px solid #d2d2d2; color:#555; }
+  .notice p { margin:0; }
+  .more { display:inline-block; color:#58a9c5; margin-top:14px; text-decoration:none; }
+  .center-message { flex:1; display:flex; align-items:center; justify-content:center; text-align:center; font-size:27px; font-weight:600; min-height:260px; }
+  .waiting-count { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:250px; }
+  .waiting-count .label { color:#999; font-size:18px; margin-bottom:26px; }
+  .waiting-count .number { font-size:116px; font-weight:300; line-height:1; }
+  .bottom-action { margin:0 -5.95% -28px; border-top:1px solid #ddd; padding:24px 5.95% 36px; text-align:center; }
+  .bottom-action p { margin:0 0 18px; }
+  .primary { background:var(--blue); color:#fff; border:1px solid var(--blue-dark); border-radius:5px; width:100%; min-height:120px; font-size:24px; box-shadow:0 1px 2px #aaa; }
+  .primary:active { background:#168fbd; }
+  .language { color:#5aaac5; font-weight:600; }
+  .modal-header { margin:-20px -5.95% 24px; padding:18px 20px; background:var(--blue); color:#fff; text-align:center; font-size:21px; font-weight:600; position:relative; }
+  .close { position:absolute; left:18px; top:9px; background:none; border:0; color:#fff; font-size:35px; font-weight:200; }
+  .method-card { background:#fff; border:1px solid #d6d6d6; border-radius:6px; padding:28px 18px; margin-bottom:20px; text-align:center; }
+  .method-card p { margin:0 0 14px; line-height:1.55; }
+  .email { width:72%; max-width:420px; padding:17px 12px; border:1px solid #ccc; border-radius:5px; font-size:20px; margin:0 auto 14px; display:block; }
+  .small { font-size:15px; line-height:1.7; text-align:left; max-width:420px; margin:0 auto 20px !important; color:#333; }
+  .terms { color:#59a9c3; margin:18px 0 !important; }
+  .agree { margin:0 0 14px !important; }
+  .secondary { background:var(--blue); color:white; border:1px solid var(--blue-dark); border-radius:5px; padding:17px 12px; width:72%; max-width:420px; font-size:20px; }
+  .secondary:disabled { opacity:.32; cursor:not-allowed; }
+  .secondary-caption { color:#fff; display:block; font-size:15px; margin-top:5px; }
+  .recruit-card { padding:35px 18px 28px; }
+  .recruit-card .secondary { width:72%; }
+  .recruit-link { display:block; margin-top:16px; color:#5aaac5; text-decoration:none; }
+  .practice-warning { font-size:13px; line-height:1.6; color:#666; background:#fffbea; border:1px solid #e8dca9; border-radius:6px; padding:12px 14px; margin-top:18px; }
+  .result { margin-top:20px; border:1px solid #ddd; padding:14px; border-radius:6px; background:#fafafa; font-size:15px; line-height:1.7; }
+  @media (max-width:480px) {
+    .screen { padding-left:5.3%; padding-right:5.3%; }
+    .primary { min-height:100px; font-size:22px; }
+    .notice { padding:22px 16px; }
+    .center-message { font-size:25px; }
+    .email,.secondary { width:88%; }
+    .modal-header { margin-left:-5.95%; margin-right:-5.95%; }
   }
 </style>
 </head>
 <body>
-<main class="phone">
-  <header class="topbar">
-    <span>順番待ち受付</span>
-    <span class="language">🌐 Language</span>
-  </header>
+<div class="topbar"><span class="language">◎ Language</span></div>
 
-  <section id="landing" class="landing">
-    <h1>予約に挑戦する</h1>
-    <p>ボタンをタップして受付ページへ進んでください。</p>
-    <button id="startButton" class="primary">予約に挑戦する</button>
-    <div class="note">※練習用の疑似サイトです。実際の予約・受付は行われません。</div>
-  </section>
+<section id="screen1" class="screen active">
+  <h1 class="muted-heading">待ち状況確認</h1>
+  <div class="notice">
+    <h2>注意事項【必ずお読みください】</h2>
+    <p>◎お申し込みにはメールアドレスが必要です。<br>メールアドレス送信後の返信メールにお申し込みフォームをお送りいたします。<br>（メールのドメイン設定受信を設定されている方は「notification@airwait.jp」のドメインを登録してください）</p>
+    <a href="#" class="more" data-expand="notice1">もっと見る</a>
+    <p id="notice1" hidden>このページは、画面遷移と操作時間を練習するためのサンプルです。</p>
+  </div>
+  <div class="center-message">受付時間外です。</div>
+  <div class="practice-warning"><strong>【練習用の擬似サイトです】</strong><br>実際の店舗・予約システムとは接続していません。このページで実際の予約や順番待ち受付が行われることはありません。実在するメールアドレスや個人情報は入力しないでください。</div>
+</section>
 
-  <section id="countdown" class="countdown hidden" aria-live="polite">
-    <p>受付ページに接続しています</p>
-    <div id="seconds" class="number">5</div>
-    <p>このままお待ちください</p>
-  </section>
+<section id="screen2" class="screen">
+  <h1 class="muted-heading">順番待ち受付</h1>
+  <div class="notice">
+    <h2>お知らせ</h2>
+    <p>■お客様へのお願い■<br>※店内でお待ち頂ける順番を目安に呼び出しをさせて頂きます。画面に「ご来店下さい」と表記されたらお戻り下さい。<br><br>※呼び出し後にお戻りの際は番号を拝見しますので、スタッフへご提示ください。</p>
+    <a href="#" class="more" data-expand="notice2">もっと見る</a>
+    <p id="notice2" hidden>こちらは操作練習用に再現したサンプル表示です。</p>
+  </div>
+  <div class="waiting-count"><div class="label">ただ今のお待ち状況</div><div class="number">3</div></div>
+  <div class="bottom-action">
+    <p>直接お店に行かなくても、順番待ちの受付ができます。</p>
+    <button class="primary" id="startReception">順番待ち受付をする</button>
+  </div>
+</section>
 
-  <section id="waiting" class="hidden">
-    <div class="waiting">
-      <div class="status">ただ今のお待ち状況</div>
-      <div class="count">2<small>組</small></div>
-      <p class="explain">
-        直接お店に行かなくても、順番待ちの受付ができます。順番が近づくとお呼出メールが届きます。
-      </p>
-      <div class="button-frame">
-        <button id="queueButton" class="primary">順番待ち受付をする</button>
-      </div>
-    </div>
-    <div class="store">店舗名</div>
-    <div class="note" style="text-align:center;padding:0 15px 20px;">
-      ※練習用の疑似サイトです。実際の予約・受付は行われません。
-    </div>
-  </section>
+<section id="screen3" class="screen">
+  <div class="modal-header"><button class="close" id="backTo2" aria-label="閉じる">×</button>受付方法を選択</div>
+  <div class="method-card">
+    <p>順番が近づくとお呼出メールが届きます。</p>
+    <input class="email" type="email" id="email" placeholder="mail@example.com" autocomplete="off" aria-label="練習用メールアドレス">
+    <p class="small">※メール受信制限されている方は、airwait.jpからのメール受信を許可してください。<br><strong>※練習用サイトのため、メールは送信されません。</strong></p>
+    <p class="terms">利用規約　│　プライバシーポリシー</p>
+    <p class="agree">上記に同意して</p>
+    <button class="secondary" id="emailReception" disabled>メールアドレスで受付する<span class="secondary-caption">受付用URLが受信されます（練習用・送信なし）</span></button>
+  </div>
+  <div class="method-card recruit-card">
+    <button class="secondary" id="recruitReception">リクルートIDで受付する</button>
+    <a class="recruit-link" href="#" id="recruitHelp">リクルートIDとは？</a>
+  </div>
+  <div class="practice-warning"><strong>練習用の擬似サイトです。</strong>実際の予約・順番待ち受付、メール送信、外部サービスへのログインは行いません。下のボタンを押すと、ここまでの操作時間をこのブラウザに記録します。</div>
+  <div id="timeResult" class="result" hidden></div>
+</section>
 
-  <section id="next" class="countdown hidden">
-    <p>次の受付画面</p>
-    <p>次の画面の画像をもとに、ここから先を追加します。</p>
-    <button id="backButton" class="primary" style="max-width:300px">受付画面に戻る</button>
-  </section>
-</main>
+
+<section id="screen4" class="screen">
+  <div class="modal-header"><button class="close" id="backTo3" aria-label="戻る">×</button>受付</div>
+  <div class="method-card" style="margin-top:24px; padding:34px 18px;">
+    <h2 style="font-size:21px; margin:0 0 18px;">練習用の受付画面</h2>
+    <p>次の画面の画像をいただいたら、この部分を近いデザインに調整します。</p>
+    <button class="primary" id="finalReception" style="margin-top:22px;">受付をする</button>
+  </div>
+  <div class="practice-warning"><strong>練習用の擬似サイトです。</strong>実際の予約・順番待ち受付、メール送信、外部サービスへのログインは行いません。</div>
+  <div id="timeResult" class="result" hidden></div>
+</section>
 
 <script>
 (() => {
-  const landing = document.getElementById('landing');
-  const countdown = document.getElementById('countdown');
-  const waiting = document.getElementById('waiting');
-  const next = document.getElementById('next');
-  const seconds = document.getElementById('seconds');
-  const key = 'airwaitPracticeReady';
+  const screens = [...document.querySelectorAll('.screen')];
+  const KEY_STAGE = 'practiceQueueStage';
+  const KEY_START = 'practiceQueueStartMs';
+  const KEY_RESULT = 'practiceQueueElapsedMs';
 
-  function showWaiting() {
-    landing.classList.add('hidden');
-    countdown.classList.add('hidden');
-    next.classList.add('hidden');
-    waiting.classList.remove('hidden');
+  function show(id) {
+    screens.forEach(s => s.classList.toggle('active', s.id === id));
+    window.scrollTo(0, 0);
   }
 
-  // 5秒後のリロード後は、受付画面を表示する
-  if (sessionStorage.getItem(key) === '1') {
-    sessionStorage.removeItem(key);
-    showWaiting();
+  // 初回表示は1枚目。リロードすると2枚目へ進み、その瞬間から計測開始。
+  const reloaded = sessionStorage.getItem(KEY_STAGE) === 'firstShown';
+  if (reloaded) {
+    sessionStorage.setItem(KEY_STAGE, 'reloaded');
+    localStorage.setItem(KEY_START, String(Date.now()));
+    localStorage.removeItem(KEY_RESULT);
+    show('screen2');
+  } else {
+    sessionStorage.setItem(KEY_STAGE, 'firstShown');
+    show('screen1');
   }
 
-  document.getElementById('startButton').addEventListener('click', () => {
-    landing.classList.add('hidden');
-    countdown.classList.remove('hidden');
-    let remaining = 5;
-    seconds.textContent = remaining;
-    const timer = setInterval(() => {
-      remaining -= 1;
-      seconds.textContent = remaining;
-      if (remaining <= 0) {
-        clearInterval(timer);
-        sessionStorage.setItem(key, '1');
-        location.reload();
-      }
-    }, 1000);
+  document.getElementById('startReception').addEventListener('click', () => show('screen3'));
+  document.getElementById('backTo2').addEventListener('click', () => show('screen2'));
+  document.getElementById('backTo3').addEventListener('click', () => show('screen3'));
+
+  const email = document.getElementById('email');
+  const emailButton = document.getElementById('emailReception');
+  email.addEventListener('input', () => {
+    emailButton.disabled = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
   });
 
-  document.getElementById('queueButton').addEventListener('click', () => {
-    waiting.classList.add('hidden');
-    next.classList.remove('hidden');
-  });
+  function recordTime(method) {
+    const start = Number(localStorage.getItem(KEY_START));
+    if (Number.isFinite(start) && start > 0) {
+      const elapsed = Math.max(0, Date.now() - start);
+      localStorage.setItem(KEY_RESULT, String(elapsed));
+      localStorage.setItem('practiceQueueLastMethod', method);
+      const seconds = (elapsed / 1000).toFixed(2);
+      const result = document.getElementById('timeResult');
+      result.hidden = false;
+      result.innerHTML = '<strong>練習記録</strong><br>受付方法：' + method + '<br>リロードからボタンを押すまで：<strong>' + seconds + ' 秒</strong><br><small>この記録はこのブラウザの localStorage に保存されています。</small>';
+    } else {
+      const result = document.getElementById('timeResult');
+      result.hidden = false;
+      result.textContent = '計測開始時刻がありません。最初の画面からリロードして練習を開始してください。';
+    }
+  }
+  document.getElementById('recruitReception').addEventListener('click', () => show('screen4'));
+  emailButton.addEventListener('click', () => show('screen4'));
+  document.getElementById('finalReception').addEventListener('click', () => recordTime('受付をする'));
 
-  document.getElementById('backButton').addEventListener('click', showWaiting);
+  document.querySelectorAll('[data-expand]').forEach(link => link.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.getElementById(link.dataset.expand);
+    target.hidden = !target.hidden;
+    link.textContent = target.hidden ? 'もっと見る' : '閉じる';
+  }));
+  document.getElementById('recruitHelp').addEventListener('click', e => {
+    e.preventDefault();
+    alert('このページは練習用の擬似サイトです。リクルートIDへのログインや外部サイトへの接続は行いません。');
+  });
 })();
 </script>
 </body>
